@@ -1,4 +1,4 @@
-import path from "path";
+import path from "node:path";
 
 export default function replaceExt(npath, ext) {
   if (typeof npath !== "string") {
