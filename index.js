@@ -1,5 +1,12 @@
 import path from "node:path";
 
+/**
+ * Replaces the extension from `path` with `extension` and returns the updated path string.
+ *
+ * @param {string} npath The user-provided filepath.
+ * @param {string} ext String to use as the extension.
+ * @returns {string | undefined} The updated path if found.
+ */
 export default function replaceExt(npath, ext) {
   if (typeof npath !== "string") {
     return npath;
@@ -22,6 +29,10 @@ export default function replaceExt(npath, ext) {
   return nFilepath;
 }
 
+/** *
+ * @param {string} fpath provided filepath.
+ * @returns {boolean} Result if path starts with a dot.
+ */
 function startsWithSingleDot(fpath) {
   var first2chars = fpath.slice(0, 2);
   return first2chars === "." + path.sep || first2chars === "./";
