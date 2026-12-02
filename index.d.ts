@@ -1,9 +1,9 @@
 /**
- * Replaces the extension from `path` with `extension` and returns the updated path string.
+ * Produces a new file path where the extension is replaced with the provided extension.
  *
- * @param {string} path The user-provided file
+ * @param {string} path The user-provided filepath.
  * @param {string} ext String to use as the extension.
- * @returns {string | undefined} The updated path if found.
+ * @returns {string | undefined} The updated path if provided or `undefined` otherwise.
  */
 export default function replaceExt(
   path: string,

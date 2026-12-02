@@ -1,10 +1,10 @@
 import { basename, extname, dirname, join, sep } from "node:path";
 /**
- * Replaces the extension from `path` with `extension` and returns the updated path string.
+ * Produces a new file path where the extension is replaced with the provided extension.
  *
- * @param {string} path The user-provided file
+ * @param {string} path The user-provided filepath.
  * @param {string} ext String to use as the extension.
- * @returns {string | undefined} The updated path if found.
+ * @returns {string | undefined} The updated path if provided or `undefined` otherwise.
  */
 export default function replaceExt(path, ext) {
   if (typeof path !== "string") {
@@ -15,21 +15,21 @@ export default function replaceExt(path, ext) {
     return path;
   }
 
-  var nFileName = basename(path, extname(path)) + ext;
-  var nFilepath = join(dirname(path), nFileName);
+  var fileName = basename(path, extname(path)) + ext;
+  var filepath = join(dirname(path), fileName);
 
-  // Because `join` removes the head './' from the given
+  // Because `join` removes the head './' from the given path.
   // This removal can cause a problem when passing the result to `require` or
   // `import`.
   if (startsWithSingleDot(path)) {
-    return "." + sep + nFilepath;
+    return "." + sep + filepath;
   }
 
-  return nFilepath;
+  return filepath;
 }
 
 /** *
- * @param {string} path provided file
+ * @param {string} path provided filepath
  * @returns {boolean} Result if path starts with a dot.
  */
 function startsWithSingleDot(path) {
